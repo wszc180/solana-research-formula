@@ -1,0 +1,11 @@
+DAILY SOLANA RESEARCH FORMULA — run every day at 08:00 UTC, loop: READ → SCORE → ALERT → DEDUP.
+
+1. READ PRICE (Jupiter Price API v6 + Birdeye): top 200 Solana tokens by 24h volume; record price, 24h change, 7d median volume.
+2. READ ON-CHAIN (Helius Enhanced Transactions + SolanaFM): new pairs in last 24h, holders, liquidity adds/removes, dev wallet sells.
+3. READ SENTIMENT (X search + Discord announcements): mention counts per token, 24h delta; flag coordinated shill bursts.
+4. SCORE (0-100): +30 if 24h volume > 3x its 7d median; +25 if new pair holds >$100k liquidity with >500 holders; +20 if mentions up >200% in 24h; +15 if dev wallet sold <10% of supply; -40 if liquidity < $25k or top-10 holders own >60%.
+5. ALERT (Telegram bot, routed by score): >=70 ACT (ping + full card), 50-69 WATCH (daily digest only), <50 silent log.
+6. DEDUP: same mint alerts at most once per 6 hours; a token re-alerts only if its score rises by >=15.
+
+QUIET SUNDAY: skip step 3, run steps 1-2 at half frequency, digest only. VIOLENT DAY (SOL moves >8% in 24h): run the loop every 2 hours, lower ACT to 60, and never alert the same mint twice within 2 hours.
+Every alert carries its evidence: source links, the numbers that triggered it, and the score breakdown. No evidence, no alert.
